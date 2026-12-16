@@ -14,9 +14,10 @@ import {
   baseAxis,
 } from '../utils/chartTheme'
 
-/** 倒计时 Hook：每秒计算到目标日期的剩余时间 */
+/** 倒计时 Hook：每秒计算到目标日期的剩余时间（无下一场比赛时返回 null） */
 function useCountdown(targetDate) {
   const calc = () => {
+    if (!targetDate) return null
     const diff = new Date(`${targetDate}T00:00:00`).getTime() - Date.now()
     if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 }
     return {
@@ -29,6 +30,8 @@ function useCountdown(targetDate) {
   const [time, setTime] = useState(calc)
 
   useEffect(() => {
+    setTime(calc())
+    if (!targetDate) return
     const timer = setInterval(() => setTime(calc()), 1000)
     return () => clearInterval(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -51,8 +54,17 @@ export default function Home() {
   const news = newsReq.data || []
 
   const topDrivers = useMemo(() => drivers.slice(0, 8), [drivers])
-  const nextRace = season?.nextRace
-  const countdown = useCountdown(nextRace?.date || '2026-12-31')
+
+  // 赛季结束后后端可能仍返回已过期的 nextRace，这里按比赛日期再做一次兜底
+  const rawNextRace = season?.nextRace
+  const nextRace = useMemo(() => {
+    if (!rawNextRace?.date) return null
+    const raceDay = new Date(`${rawNextRace.date}T00:00:00`)
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    return raceDay >= today ? rawNextRace : null
+  }, [rawNextRace])
+  const countdown = useCountdown(nextRace?.date)
 
   // 数据来源（用于 LIVE / SAMPLE 标识）
   const source = seasonReq.meta.source || driversReq.meta.source
@@ -273,7 +285,11 @@ export default function Home() {
             </div>
 
             {/* 下一场比赛 */}
-            <div className="rounded-2xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm">
+            <div
+              className={`rounded-2xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm ${
+                nextRace ? '' : 'flex items-center justify-center'
+              }`}
+            >
               {nextRace ? (
                 <>
                   <p className="flex items-center gap-2 truncate font-display text-lg font-bold text-white sm:text-xl">
@@ -285,27 +301,42 @@ export default function Home() {
                   </p>
                 </>
               ) : (
-                <p className="font-display text-lg font-bold text-white">
+                <p className="text-center font-display text-lg font-bold text-white">
                   赛季已结束
                 </p>
               )}
             </div>
 
             {/* 比赛倒计时 */}
-            <div className="rounded-2xl border border-racing-red/30 bg-racing-red/10 p-4 backdrop-blur-sm">
-              <div className="flex items-baseline gap-1 font-display text-white">
-                <span className="text-3xl font-bold sm:text-4xl">
-                  {countdown.days}
-                </span>
-                <span className="text-xs text-racing-muted">天</span>
-                <span className="ml-1 text-xl font-bold">
-                  {String(countdown.hours).padStart(2, '0')}
-                </span>
-                <span className="text-xs text-racing-muted">时</span>
-              </div>
-              <p className="mt-1 text-xs uppercase tracking-wider text-racing-muted">
-                开赛倒计时
-              </p>
+            <div
+              className={`rounded-2xl border border-racing-red/30 bg-racing-red/10 p-4 backdrop-blur-sm ${
+                countdown ? '' : 'flex flex-col items-center justify-center text-center'
+              }`}
+            >
+              {countdown ? (
+                <>
+                  <div className="flex items-baseline gap-1 font-display text-white">
+                    <span className="text-3xl font-bold sm:text-4xl">
+                      {countdown.days}
+                    </span>
+                    <span className="text-xs text-racing-muted">天</span>
+                    <span className="ml-1 text-xl font-bold">
+                      {String(countdown.hours).padStart(2, '0')}
+                    </span>
+                    <span className="text-xs text-racing-muted">时</span>
+                  </div>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-racing-muted">
+                    开赛倒计时
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="font-display text-2xl font-bold text-white">—</p>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-racing-muted">
+                    赛季已结束
+                  </p>
+                </>
+              )}
             </div>
 
             {/* 积分领先者 */}

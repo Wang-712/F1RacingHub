@@ -124,7 +124,7 @@ DRIVERS: Dict[str, dict] = {
         "birthPlace": "Hasselt, Belgium",
         "bio": "他这一代车手中的标志性人物，将令人窒息的赛车控制力与对胜利的无情渴望融为一体。",
         "radar": {"pace": 99, "qualifying": 95, "consistency": 92, "tyreManagement": 97, "wetSkill": 99, "racecraft": 96},
-        "careerWins": 68, "podiums": 117, "poles": 44, "championships": 4,
+        "careerWins": 76, "podiums": 117, "poles": 44, "championships": 4,
     },
     "norris": {
         "birthPlace": "Bristol, United Kingdom",
@@ -148,7 +148,7 @@ DRIVERS: Dict[str, dict] = {
         "birthPlace": "Stevenage, United Kingdom",
         "bio": "七届世界冠军，在身披红色战袍的首个赛季追逐史无前例的第八冠。",
         "radar": {"pace": 91, "qualifying": 93, "consistency": 88, "tyreManagement": 95, "wetSkill": 97, "racecraft": 96},
-        "careerWins": 105, "podiums": 201, "poles": 104, "championships": 7,
+        "careerWins": 106, "podiums": 201, "poles": 104, "championships": 7,
     },
     "russell": {
         "birthPlace": "King's Lynn, United Kingdom",
@@ -158,9 +158,9 @@ DRIVERS: Dict[str, dict] = {
     },
     "antonelli": {
         "birthPlace": "Bologna, Italy",
-        "bio": "20 岁打破 F1 历史最年轻世界冠军纪录，梅赛德斯青年军出身的意大利天才。2026 赛季以 9 场胜利、380 分惊艳夺冠，书写赛车运动全新篇章。",
+        "bio": "20 岁打破 F1 历史最年轻世界冠军纪录，梅赛德斯青年军出身的意大利天才。2026 赛季以 10 场胜利、442 分惊艳夺冠，书写赛车运动全新篇章。",
         "radar": {"pace": 92, "qualifying": 89, "consistency": 91, "tyreManagement": 85, "wetSkill": 93, "racecraft": 89},
-        "careerWins": 9, "podiums": 14, "poles": 3, "championships": 1,
+        "careerWins": 10, "podiums": 14, "poles": 3, "championships": 1,
     },
     "alonso": {
         "birthPlace": "Oviedo, Spain",
@@ -300,8 +300,8 @@ HISTORICAL_CHAMPIONS = [
 ]
 
 HISTORICAL_WINS = [
-    {"name": "L. Hamilton", "value": 105}, {"name": "M. Schumacher", "value": 91},
-    {"name": "M. Verstappen", "value": 68}, {"name": "S. Vettel", "value": 53},
+    {"name": "L. Hamilton", "value": 106}, {"name": "M. Schumacher", "value": 91},
+    {"name": "M. Verstappen", "value": 76}, {"name": "S. Vettel", "value": 53},
     {"name": "A. Prost", "value": 51}, {"name": "S. Senna", "value": 41},
     {"name": "F. Alonso", "value": 32}, {"name": "N. Mansell", "value": 31},
     {"name": "J. Stewart", "value": 27}, {"name": "J. Clark", "value": 25},

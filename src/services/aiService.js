@@ -19,32 +19,32 @@ const KNOWLEDGE_RULES = [
   {
     keywords: ['胜场', 'win', 'most wins', '胜利', '最多胜'],
     answer:
-      'F1 历史胜场榜第一是 Lewis Hamilton（106 胜），其次是 Michael Schumacher（91 胜），Max Verstappen 以 71 胜位列第三。2026 赛季 Andrea Kimi Antonelli 已拿到 8 场胜利，领跑本赛季胜场榜。',
+      'F1 历史胜场榜第一是 Lewis Hamilton（106 胜），其次是 Michael Schumacher（91 胜），Max Verstappen 以 76 胜位列第三。2026 赛季 Andrea Kimi Antonelli 已拿到 10 场胜利，领跑本赛季胜场榜。',
   },
   {
     keywords: ['verstappen', '维斯塔潘', 'max'],
     answer:
-      'Max Verstappen，1 号车手，效力于 Red Bull Racing，4 届世界冠军。他以激进的驾驶风格和雨战能力闻名，职业生涯 71 胜 51 杆 134 领奖台。2026 赛季他以 163 分位列车手积分榜第六。',
+      'Max Verstappen，1 号车手，效力于 Red Bull Racing，4 届世界冠军。他以激进的驾驶风格和雨战能力闻名，职业生涯已拿到 76 场分站胜利。2026 赛季他以 341 分位列车手积分榜第二。',
   },
   {
     keywords: ['hamilton', '汉密尔顿'],
     answer:
-      'Lewis Hamilton，44 号车手，7 届世界冠军，2026 赛季转投 Ferrari。他保持着 F1 历史最多胜场（106）、最多杆位（107）和最多领奖台（207）的纪录。2026 赛季他以 199 分位列车手积分榜第三。',
+      'Lewis Hamilton，44 号车手，7 届世界冠军，2026 赛季转投 Ferrari。他保持着 F1 历史最多胜场（106）、最多杆位（107）和最多领奖台（207）的纪录。2026 赛季他以 283 分位列车手积分榜第五。',
   },
   {
     keywords: ['norris', '诺里斯', 'lando'],
     answer:
-      'Lando Norris，4 号车手，效力于 McLaren。2026 赛季他拿到 2 场胜利、186 分，位列车手积分榜第四，与队友 Piastri 一起帮助 McLaren 位列车队积分榜第三。',
+      'Lando Norris，4 号车手，效力于 McLaren。2026 赛季他拿到 3 场胜利、284 分，位列车手积分榜第四，与队友 Piastri 一起帮助 McLaren 位列车队积分榜第四。',
   },
   {
     keywords: ['车队', 'constructor', 'team', 'constructors'],
     answer:
-      '2026 赛季车队积分榜：Mercedes（538 分）领跑，Ferrari（378 分）第二，McLaren（306 分）第三，Red Bull Racing（263 分）第四。历史上 Ferrari 以 16 次车队冠军排名第一。',
+      '2026 赛季车队积分榜：Mercedes（736 分）领跑，Ferrari（545 分）第二，Red Bull Racing（485 分）第三，McLaren（484 分）第四。历史上 Ferrari 以 16 次车队冠军排名第一。',
   },
   {
     keywords: ['下一场', 'next race', 'next', '赛程', '赛历', 'schedule'],
     answer:
-      '下一场比赛是 2026 年 10 月 4 日的 Bahrain GP in Malaysia，在马来西亚雪邦国际赛道（Sepang International Circuit）进行。',
+      '2026 赛季已于 12 月 6 日的阿布扎比大奖赛收官，下一场比赛要等 2027 赛季赛历公布。',
   },
   {
     keywords: ['杆位', 'pole'],
@@ -54,12 +54,12 @@ const KNOWLEDGE_RULES = [
   {
     keywords: ['积分榜', 'standings', '排名', '领跑', '第一'],
     answer:
-      '2026 赛季车手积分榜：Andrea Kimi Antonelli（Mercedes，302 分）领跑，George Russell（Mercedes，236 分）第二，Lewis Hamilton（Ferrari，199 分）第三。车队积分榜由 Mercedes 以 538 分领跑。',
+      '2026 赛季车手积分榜：Andrea Kimi Antonelli（Mercedes，442 分）领跑，Max Verstappen（Red Bull，341 分）第二，George Russell（Mercedes，294 分）第三。车队积分榜由 Mercedes 以 736 分领跑。',
   },
   {
     keywords: ['antonelli', '安东内利'],
     answer:
-      'Andrea Kimi Antonelli，梅赛德斯青年军出身的 20 岁天才车手，2026 赛季表现惊艳，以 8 场胜利、302 分领跑车手积分榜，被视为未来的世界冠军。',
+      'Andrea Kimi Antonelli，梅赛德斯青年军出身的 20 岁天才车手，2026 赛季表现惊艳，以 10 场胜利、442 分领跑车手积分榜，并成为 F1 历史上最年轻的世界冠军。',
   },
   {
     keywords: ['你好', 'hello', 'hi', 'hey', '在吗'],
@@ -69,12 +69,12 @@ const KNOWLEDGE_RULES = [
   {
     keywords: ['ferrari', '法拉利'],
     answer:
-      'Scuderia Ferrari 是 F1 历史上最成功、也是唯一参加了全部赛季的车队，共获得 16 次车队冠军和 15 次车手冠军。2026 赛季由 Leclerc 和 Hamilton 搭档，目前以 378 分位列车队积分榜第二。',
+      'Scuderia Ferrari 是 F1 历史上最成功、也是唯一参加了全部赛季的车队，共获得 16 次车队冠军和 15 次车手冠军。2026 赛季由 Leclerc 和 Hamilton 搭档，目前以 545 分位列车队积分榜第二。',
   },
   {
     keywords: ['mercedes', '奔驰', '梅赛德斯'],
     answer:
-      'Mercedes-AMG Petronas 是涡轮增压混动时代的霸主，2026 赛季以 538 分领跑车队积分榜。旗下车手 Andrea Kimi Antonelli（302 分）和 George Russell（236 分）包揽车手积分榜前两名。',
+      'Mercedes-AMG Petronas 是涡轮增压混动时代的霸主，2026 赛季以 736 分领跑车队积分榜。旗下车手 Andrea Kimi Antonelli（442 分）领跑车手积分榜，George Russell（294 分）位列第三。',
   },
 ]
 

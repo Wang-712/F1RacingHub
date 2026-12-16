@@ -12,8 +12,8 @@ import { useEffect, useState } from 'react'
 
 const HIGHLIGHTS = [
   { label: '夺冠年龄', value: '20', suffix: '岁零 68 天' },
-  { label: '赛季胜场', value: '9', suffix: '场' },
-  { label: '赛季积分', value: '380', suffix: '分' },
+  { label: '赛季胜场', value: '10', suffix: '场' },
+  { label: '赛季积分', value: '442', suffix: '分' },
   { label: '锁定冠军', value: 'R19', suffix: '墨西哥城' },
 ]
 

@@ -514,10 +514,20 @@
     "date": "2026-11-08",
     "laps": 0,
     "round": 20,
-    "status": "upcoming",
-    "winner": null,
-    "winningTeam": null,
-    "fastestLap": null
+    "status": "completed",
+    "winner": {
+      "id": "norris",
+      "name": "Lando Norris",
+      "number": 1,
+      "team": "mclaren",
+      "teamName": "McLaren"
+    },
+    "winningTeam": "McLaren",
+    "fastestLap": {
+      "id": "antonelli",
+      "name": "Andrea Kimi Antonelli",
+      "time": "1:12.689"
+    }
   },
   {
     "id": 21,
@@ -529,10 +539,20 @@
     "date": "2026-11-22",
     "laps": 0,
     "round": 21,
-    "status": "upcoming",
-    "winner": null,
-    "winningTeam": null,
-    "fastestLap": null
+    "status": "completed",
+    "winner": {
+      "id": "max_verstappen",
+      "name": "Max Verstappen",
+      "number": 3,
+      "team": "red_bull",
+      "teamName": "Red Bull"
+    },
+    "winningTeam": "Red Bull",
+    "fastestLap": {
+      "id": "lawson",
+      "name": "Liam Lawson",
+      "time": "1:35.591"
+    }
   },
   {
     "id": 22,
@@ -544,10 +564,20 @@
     "date": "2026-11-29",
     "laps": 57,
     "round": 22,
-    "status": "upcoming",
-    "winner": null,
-    "winningTeam": null,
-    "fastestLap": null
+    "status": "completed",
+    "winner": {
+      "id": "antonelli",
+      "name": "Andrea Kimi Antonelli",
+      "number": 12,
+      "team": "mercedes",
+      "teamName": "Mercedes"
+    },
+    "winningTeam": "Mercedes",
+    "fastestLap": {
+      "id": "antonelli",
+      "name": "Andrea Kimi Antonelli",
+      "time": "1:25.407"
+    }
   },
   {
     "id": 23,
@@ -559,9 +589,19 @@
     "date": "2026-12-06",
     "laps": 58,
     "round": 23,
-    "status": "upcoming",
-    "winner": null,
-    "winningTeam": null,
-    "fastestLap": null
+    "status": "completed",
+    "winner": {
+      "id": "max_verstappen",
+      "name": "Max Verstappen",
+      "number": 3,
+      "team": "red_bull",
+      "teamName": "Red Bull"
+    },
+    "winningTeam": "Red Bull",
+    "fastestLap": {
+      "id": "max_verstappen",
+      "name": "Max Verstappen",
+      "time": "1:27.335"
+    }
   }
 ]
