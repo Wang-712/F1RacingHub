@@ -59,6 +59,14 @@ class JolpicaClient:
             await asyncio.sleep(settings.REQUEST_INTERVAL)
         return response.json()
 
+    async def _get_count(self, path: str) -> int:
+        """只取分页元数据中的 total，用于统计胜场/领奖台等计数。
+
+        limit=1 时响应体很小，避免为了一个计数下载该车手全部生涯记录。
+        """
+        data = await self._get_page(path, 0, limit=1)
+        return int(data.get("MRData", {}).get("total", 0) or 0)
+
     async def fetch(self, path: str, paginate: bool = True) -> Dict[str, Any]:
         """
         获取 Ergast 风格 JSON。
@@ -139,6 +147,15 @@ class JolpicaClient:
 
     async def driver_career_results(self, driver_id: str) -> Dict[str, Any]:
         return await self.fetch(f"/drivers/{driver_id}/results.json")
+
+    async def driver_result_counts(self, driver_id: str) -> Dict[str, int]:
+        """统计生涯第 1/2/3 名次数（胜场与领奖台），每次只需 3 个小请求。"""
+        wins, second, third = await asyncio.gather(
+            self._get_count(f"/drivers/{driver_id}/results/1.json"),
+            self._get_count(f"/drivers/{driver_id}/results/2.json"),
+            self._get_count(f"/drivers/{driver_id}/results/3.json"),
+        )
+        return {"wins": wins, "second": second, "third": third}
 
     async def driver_champion_seasons(self, driver_id: str) -> Dict[str, Any]:
         # Jolpica 不支持 /driverStandings/{position}.json（返回 400），

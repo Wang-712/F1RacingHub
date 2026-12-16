@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Chart from '../components/Chart'
 import DriverPhoto from '../components/DriverPhoto'
@@ -6,7 +6,7 @@ import DriverLightbox from '../components/DriverLightbox'
 import Flag from '../components/Flag'
 import { LoadingState } from '../components/AsyncState'
 import useApi from '../hooks/useApi'
-import { getDriverDetail } from '../services/api'
+import { getDriverDetail, refreshDriverDetail } from '../services/api'
 import {
   baseTooltip,
   baseAxis,
@@ -22,10 +22,25 @@ import {
 export default function DriverDetail() {
   const { id } = useParams()
   // id 变化时重新请求（useApi 依赖项）
-  const { data: driver, meta, loading, error, reload } = useApi(
+  const { data: driver, meta, loading, error, reload, refresh } = useApi(
     () => getDriverDetail(id),
     [id]
   )
+
+  // 后端返回 careerPending 时，职业数据正在后台回填；静默刷新两次让页面自动更新
+  useEffect(() => {
+    if (!meta.careerPending || !id) return
+    let alive = true
+    const timers = [6000, 15000, 25000].map((delay) =>
+      setTimeout(() => {
+        if (alive) refresh(() => refreshDriverDetail(id))
+      }, delay)
+    )
+    return () => {
+      alive = false
+      timers.forEach(clearTimeout)
+    }
+  }, [id, meta.careerPending, refresh])
 
   // 定妆照大图预览
   const [preview, setPreview] = useState(null)

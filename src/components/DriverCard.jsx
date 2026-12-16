@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import DriverPhoto from './DriverPhoto'
+import { prefetchDriverDetail } from '../services/api'
 
 /**
  * 车手卡片
@@ -16,6 +17,8 @@ export default function DriverCard({ driver, rank, onPreview }) {
         to={`/drivers/${driver.id}`}
         aria-label={`查看 ${driver.name} 的车手档案`}
         className="absolute inset-0 z-[5]"
+        onMouseEnter={() => prefetchDriverDetail(driver.id)}
+        onFocus={() => prefetchDriverDetail(driver.id)}
       />
 
       {/* 排行榜角标 */}

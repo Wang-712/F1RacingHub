@@ -15,6 +15,9 @@ services:
     environment:
       # 生产环境 CORS：同源部署无需跨域，保留空即可
       - CORS_ORIGINS=
+    volumes:
+      # 职业履历缓存落盘，容器重建/重新部署后仍可秒开详情页
+      - ./backend/cache:/app/cache
     networks:
       - f1-net
 

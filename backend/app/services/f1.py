@@ -244,6 +244,17 @@ def _career_cache_write(key: str, value: Any) -> None:
 
 
 async def _career_cached(key: str, factory) -> Any:
+    cached = _career_cache_lookup(key)
+    if cached is not None:
+        return cached
+    value = await factory()
+    _career_cache_write(key, value)
+    cache.set(key, value, settings.CACHE_CAREER_TTL)
+    return value
+
+
+def _career_cache_lookup(key: str) -> Optional[Any]:
+    """同步查询内存/磁盘缓存（不触发上游请求），用于详情页快速返回。"""
     cached = cache.get(key)
     if cached is not None:
         return cached
@@ -251,10 +262,44 @@ async def _career_cached(key: str, factory) -> Any:
     if disk is not None:
         cache.set(key, disk, settings.CACHE_CAREER_TTL)
         return disk
-    value = await factory()
-    _career_cache_write(key, value)
-    cache.set(key, value, settings.CACHE_CAREER_TTL)
-    return value
+    return None
+
+
+def _count_poles(qualifying_json: Dict[str, Any]) -> int:
+    poles = 0
+    for race in qualifying_json["MRData"]["RaceTable"]["Races"]:
+        for q in race.get("QualifyingResults", []):
+            if q.get("position") == "1":
+                poles += 1
+    return poles
+
+
+_CAREER_REFRESH_TASKS: Dict[str, "asyncio.Task"] = {}
+
+
+def _schedule_career_refresh(key: str, factory, label: str) -> bool:
+    """后台刷新职业数据，详情页先用静态/缓存值秒开。返回是否已安排任务。"""
+    fail_key = f"{key}_failed"
+    if cache.get(fail_key):
+        return False
+    task = _CAREER_REFRESH_TASKS.get(key)
+    if task is not None and not task.done():
+        return False
+
+    async def _run() -> None:
+        try:
+            await asyncio.wait_for(
+                _career_cached(key, factory),
+                timeout=max(settings.CAREER_TIMEOUT, 20),
+            )
+        except Exception as exc:
+            logger.info("background career refresh failed (%s): %s", label, exc)
+            cache.set(fail_key, True, settings.CAREER_NEG_TTL)
+        finally:
+            _CAREER_REFRESH_TASKS.pop(key, None)
+
+    _CAREER_REFRESH_TASKS[key] = asyncio.create_task(_run())
+    return True
 
 
 def _hyphen(id_: str) -> str:
@@ -935,75 +980,42 @@ async def get_driver_detail_response(driver_id: str) -> Optional[dict]:
     model = _driver_view_model(row, bundle)
     model["fastestLaps"] = bundle.get("fastestLaps", {}).get(model["name"], 0)
 
-    # ---- 实时职业履历（详情页才请求，24h 缓存） ----
-    # 三项并行抓取，各自带超时预算；超时/失败降级到静态 enrichment 数据
+    # ---- 职业履历：缓存命中直接用，未命中则先返回静态值、后台刷新 ----
     live: Dict[str, Any] = {}
+    # 降级快照阶段也标记 pending，等实时 bundle 就绪后前端可自动刷新
+    career_pending = bool(bundle.get("_fallback"))
     if not bundle.get("_fallback"):
-
-        async def _fetch_titles() -> Dict[str, Any]:
-            titles_json = await _career_cached(
-                f"career_titles_{did}",
-                lambda: jolpica.driver_champion_seasons(did),
+        counts_key = f"career_counts_{did}"
+        counts_cached = _career_cache_lookup(counts_key)
+        if counts_cached:
+            live["careerWins"] = counts_cached["wins"]
+            live["podiums"] = (
+                counts_cached["wins"]
+                + counts_cached["second"]
+                + counts_cached["third"]
             )
-            lists = titles_json["MRData"]["StandingsTable"]["StandingsLists"]
-            titles = sum(
-                1
-                for lst in lists
-                for row in lst.get("DriverStandings", [])
-                if row.get("position") == "1"
-            )
-            return {"championships": titles}
+        else:
+            # 胜场/领奖台只需 3 个小请求，但仍然受上游限速影响，放后台刷新
+            career_pending = _schedule_career_refresh(
+                counts_key,
+                lambda: jolpica.driver_result_counts(did),
+                f"counts {did}",
+            ) or career_pending
 
-        async def _fetch_results() -> Dict[str, Any]:
-            results_json = await _career_cached(
-                f"career_results_{did}",
-                lambda: jolpica.driver_career_results(did),
-            )
-            wins = podiums = 0
-            for race in results_json["MRData"]["RaceTable"]["Races"]:
-                for r in race.get("Results", []):
-                    pos = _to_int(r.get("position"), 99)
-                    if pos == 1:
-                        wins += 1
-                    if pos <= 3:
-                        podiums += 1
-            return {"careerWins": wins, "podiums": podiums}
-
-        async def _fetch_poles() -> Dict[str, Any]:
-            qualifying_json = await _career_cached(
-                f"career_poles_{did}",
+        poles_key = f"career_poles_{did}"
+        poles_cached = _career_cache_lookup(poles_key)
+        if poles_cached is not None:
+            live["poles"] = _count_poles(poles_cached)
+        else:
+            career_pending = _schedule_career_refresh(
+                poles_key,
                 lambda: jolpica.driver_qualifying(did),
-            )
-            poles = 0
-            for race in qualifying_json["MRData"]["RaceTable"]["Races"]:
-                for q in race.get("QualifyingResults", []):
-                    if q.get("position") == "1":
-                        poles += 1
-            return {"poles": poles}
-
-        async def _budget(factory, label: str, cache_key: str) -> Optional[Dict[str, Any]]:
-            """限时抓取；失败/超时写入短时负缓存，避免每次访问都重试慢上游。
-            接收工厂函数而非协程对象：负缓存命中时不创建协程，避免泄漏警告。"""
-            fail_key = f"{cache_key}_failed"
-            if cache.get(fail_key):
-                return None
-            try:
-                return await asyncio.wait_for(factory(), timeout=settings.CAREER_TIMEOUT)
-            except Exception as exc:
-                logger.info("career %s fallback for %s: %s", label, did, exc)
-                cache.set(fail_key, True, settings.CAREER_NEG_TTL)
-                return None
-
-        for part in await asyncio.gather(
-            _budget(_fetch_titles, "titles", f"career_titles_{did}"),
-            _budget(_fetch_results, "results", f"career_results_{did}"),
-            _budget(_fetch_poles, "poles", f"career_poles_{did}"),
-        ):
-            if part:
-                live.update(part)
+                f"poles {did}",
+            ) or career_pending
 
     model.update({k: v for k, v in live.items() if v is not None})
-    return _envelope(model, source, bundle["season"], cached)
+    extra = {"careerPending": True} if career_pending else None
+    return _envelope(model, source, bundle["season"], cached, extra)
 
 
 async def get_statistics_response() -> dict:

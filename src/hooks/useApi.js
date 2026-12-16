@@ -57,5 +57,18 @@ export default function useApi(fetcher, deps = []) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 
-  return { data, meta, loading, error, reload }
+  // 静默刷新：不显示 loading，用于后台数据回填后的数据更新
+  const refresh = useCallback(async (nextFetcher) => {
+    try {
+      const result = await (nextFetcher || fetcher)()
+      setData(result.data)
+      setMeta(result.meta || {})
+      return result
+    } catch {
+      return null
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+
+  return { data, meta, loading, error, reload, refresh }
 }

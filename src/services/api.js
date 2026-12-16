@@ -56,8 +56,40 @@ export const getSeason = () => request('/season')
 /** 车手积分榜 */
 export const getDrivers = () => request('/drivers')
 
+/** 车手详情短期缓存：列表悬停预取与详情页共用，避免重复请求 */
+const DRIVER_DETAIL_TTL = 60_000
+const driverDetailCache = new Map()
+
+/**
+ * 预取车手详情（可在卡片 hover/focus 时调用）
+ * 同一车手 60 秒内复用同一个 Promise，详情页点击后可直接使用结果
+ */
+export function prefetchDriverDetail(driverId) {
+  const key = String(driverId)
+  const hit = driverDetailCache.get(key)
+  if (hit && Date.now() - hit.createdAt < DRIVER_DETAIL_TTL) {
+    return hit.promise
+  }
+
+  const promise = request(`/drivers/${encodeURIComponent(key)}`)
+  driverDetailCache.set(key, { promise, createdAt: Date.now() })
+  promise.catch(() => {
+    const current = driverDetailCache.get(key)
+    if (current?.promise === promise) driverDetailCache.delete(key)
+  })
+  return promise
+}
+
 /** 单个车手详情 */
-export const getDriverDetail = (driverId) => request(`/drivers/${encodeURIComponent(driverId)}`)
+export const getDriverDetail = (driverId) => prefetchDriverDetail(driverId)
+
+/** 强制刷新车手详情（绕过短期缓存），用于后台职业数据回填后的静默更新 */
+export async function refreshDriverDetail(driverId) {
+  const key = String(driverId)
+  const result = await request(`/drivers/${encodeURIComponent(key)}`)
+  driverDetailCache.set(key, { promise: Promise.resolve(result), createdAt: Date.now() })
+  return result
+}
 
 /** 车队积分榜 */
 export const getTeams = () => request('/teams')
