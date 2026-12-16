@@ -12,6 +12,7 @@ import DriverDetail from './pages/DriverDetail'
 import Teams from './pages/Teams'
 import Races from './pages/Races'
 import Statistics from './pages/Statistics'
+import NewsDetail from './pages/NewsDetail'
 import AI from './pages/AI'
 
 /** 路由切换时自动回到页面顶部 */
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/teams" element={<Teams />} />
             <Route path="/races" element={<Races />} />
             <Route path="/statistics" element={<Statistics />} />
+            <Route path="/news/:id" element={<NewsDetail />} />
             <Route path="/ai" element={<AI />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -72,7 +74,7 @@ export default function App() {
               </span>
             </div>
             <p className="text-xs text-racing-muted">
-              © 2026 F1 Racing Hub · 演示项目，使用模拟数据 · 与一级方程式赛车无官方关联
+              © 2026 F1 Racing Hub · 演示项目
             </p>
           </div>
         </footer>

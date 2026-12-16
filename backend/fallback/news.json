@@ -5,46 +5,68 @@
     "date": "2026-12-06",
     "category": "赛事报道",
     "summary": "Max Verstappen 在亚斯码头赛道赢得阿布扎比大奖赛，收获赛季第五胜；新科世界冠军 Andrea Kimi Antonelli 以 442 分结束 2026 赛季，Mercedes 以 736 分领跑车队积分榜。",
-    "readTime": "3 分钟"
+    "readTime": "3 分钟",
+    "content": [
+      "2026 赛季在亚斯码头赛道落下帷幕。Max Verstappen 赢得阿布扎比大奖赛，收获本赛季第 5 场胜利；Red Bull Racing 也以 485 分锁定车队积分榜第三。",
+      "已经提前加冕的 Andrea Kimi Antonelli 以 442 分完成赛季，领先 Verstappen 101 分。George Russell 以 294 分排名第三，Lando Norris 284 分第四，Lewis Hamilton 283 分第五。",
+      "车队方面，Mercedes-AMG Petronas 以 736 分夺得年度车队冠军，Ferrari 以 545 分位居第二。",
+      "至此，2026 赛季车手与车队两项世界冠军全部产生。"
+    ]
   },
   {
-    "id": 9,
-    "title": "巴西站前瞻：Antonelli 加冕后首战，车队冠军仍未锁定",
-    "date": "2026-11-03",
-    "category": "前瞻",
-    "summary": "刚锁定车手世界冠军的 Antonelli 将带着冠军身份来到英特拉格斯。Mercedes 以 630 分领跑车队积分榜，领先 Ferrari 126 分，但剩余 4 站 Ferrari 理论上仍有反超空间，车队冠军之争尚未结束。Verstappen 近 3 站两胜，力图守住年度第二。",
-    "readTime": "3 分钟"
+    "id": 13,
+    "title": "2026 赛季最终积分榜：Antonelli 442 分封王，Mercedes 包揽双冠",
+    "date": "2026-12-06",
+    "category": "数据",
+    "summary": "车手积分榜前五为 Antonelli、Verstappen、Russell、Norris、Hamilton；Mercedes 以 736 分获得车队世界冠军，Ferrari 545 分第二。",
+    "readTime": "4 分钟",
+    "content": [
+      "车手积分榜前五：Andrea Kimi Antonelli（Mercedes）442 分、Max Verstappen（Red Bull）341 分、George Russell（Mercedes）294 分、Lando Norris（McLaren）284 分、Lewis Hamilton（Ferrari）283 分。",
+      "Antonelli 全赛季拿到 10 场胜利，Verstappen 5 胜，Russell 与 Norris 各 3 胜，Hamilton 与 Leclerc 各 1 胜。",
+      "车队积分榜：Mercedes 736 分、Ferrari 545 分、Red Bull 485 分、McLaren 484 分。Red Bull 以 1 分优势排名第三。",
+      "Mercedes 在 2026 赛季同时收获车手世界冠军与车队世界冠军。"
+    ]
   },
   {
-    "id": 8,
-    "title": "20 岁零 68 天：Antonelli 改写最年轻冠军纪录",
-    "date": "2026-11-02",
-    "category": "分析",
-    "summary": "出生于 2006 年 8 月 25 日的 Antonelli 在墨西哥城锁定冠军时年仅 20 岁零 68 天，将 Vettel 在 2010 年创下的 23 岁 134 天纪录提前近三年，成为 F1 历史上最年轻的车手世界冠军。",
-    "readTime": "4 分钟"
-  },
-  {
-    "id": 7,
-    "title": "Verstappen 墨西哥城夺冠，Antonelli 提前锁定世界冠军",
-    "date": "2026-11-01",
+    "id": 14,
+    "title": "Antonelli 卡塔尔站拿下赛季第 10 胜，领先优势扩大到 111 分",
+    "date": "2026-11-29",
     "category": "赛事报道",
-    "summary": "Max Verstappen 在墨西哥城拿下赛季第三胜，但 Andrea Kimi Antonelli 凭借 380 比 261 分的积分优势提前 4 站锁定 2026 车手世界冠军，成为 F1 历史上首位在 20 岁登顶的车手。Mercedes 以 630 分继续领跑车队榜，车队冠军尚未决出。",
-    "readTime": "5 分钟"
+    "summary": "Andrea Kimi Antonelli 在卢赛尔国际赛道赢得卡塔尔大奖赛，收获赛季第 10 胜并跑出最快圈；Verstappen 以 316 分排名第二，Mercedes 继续领跑车队榜。",
+    "readTime": "3 分钟",
+    "content": [
+      "Andrea Kimi Antonelli 在卢赛尔国际赛道赢得卡塔尔大奖赛，这是本赛季第 10 场胜利，同时跑出全场最快圈。",
+      "凭借卡塔尔站的胜利，Antonelli 的积分达到 427 分，对 Max Verstappen 的领先优势扩大到 111 分。",
+      "Verstappen 本站后积 316 分排名第二，George Russell 以 282 分排名第三。",
+      "车队积分榜上，Mercedes 以 709 分继续领跑，Ferrari 以 531 分位居第二。"
+    ]
   },
   {
-    "id": 10,
-    "title": "Antonelli 美国站拿下赛季第 9 胜，冠军优势进一步扩大",
-    "date": "2026-10-25",
+    "id": 15,
+    "title": "Verstappen 拉斯维加斯夺冠，收获赛季第 4 胜",
+    "date": "2026-11-22",
     "category": "赛事报道",
-    "summary": "Andrea Kimi Antonelli 在奥斯汀赛道夺下本赛季第 9 场分站胜利，将车手积分榜领先优势进一步扩大，距离个人首个世界冠军只剩数学上的确认。Leclerc 在本站收获最快圈。",
-    "readTime": "4 分钟"
+    "summary": "Max Verstappen 在拉斯维加斯大道赛道赢得赛季第 4 场胜利，Liam Lawson 收获最快圈；Antonelli 以 402 分继续领跑，领先优势为 98 分。",
+    "readTime": "3 分钟",
+    "content": [
+      "Max Verstappen 在拉斯维加斯大奖赛率先冲线，收获本赛季第 4 场胜利，积分升至 304 分。",
+      "Liam Lawson 跑出全场最快圈。",
+      "Andrea Kimi Antonelli 本站后以 402 分继续排名第一，领先 Verstappen 98 分；George Russell 以 264 分排名第三。",
+      "车队积分榜上，Mercedes 以 666 分领跑，Ferrari 以 517 分位居第二。"
+    ]
   },
   {
-    "id": 11,
-    "title": "Verstappen 新加坡夜赛夺冠，收获赛季第二胜",
-    "date": "2026-10-11",
+    "id": 16,
+    "title": "Norris 巴西站夺冠，Antonelli 收获最快圈继续领跑",
+    "date": "2026-11-08",
     "category": "赛事报道",
-    "summary": "Max Verstappen 在新加坡滨海湾赛道拿下赛季第二场胜利，Leclerc 收获最快圈。Antonelli 稳守积分榜首位，Mercedes 在车队积分榜上依然保持对 Ferrari 的明显领先。",
-    "readTime": "3 分钟"
+    "summary": "Lando Norris 在英特拉格斯赢得赛季第 3 胜；Antonelli 拿下最快圈，以 390 分继续领跑，领先 Verstappen 111 分。",
+    "readTime": "3 分钟",
+    "content": [
+      "Lando Norris 在巴西大奖赛夺冠，这是他在 2026 赛季的第 3 场胜利。",
+      "Andrea Kimi Antonelli 跑出全场最快圈，积分达到 390 分，继续稳居车手积分榜首位。",
+      "Max Verstappen 本站后积 279 分排名第二，落后 111 分；George Russell 以 262 分排名第三。",
+      "车队积分榜：Mercedes 652 分、Ferrari 510 分、Red Bull 415 分、McLaren 398 分。"
+    ]
   }
 ]

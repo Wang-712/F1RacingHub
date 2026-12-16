@@ -560,8 +560,9 @@ export default function Home() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {news.map((item) => (
-              <article
+              <Link
                 key={item.id}
+                to={`/news/${item.id}`}
                 className="card card-hover group flex flex-col p-5"
               >
                 <div className="flex items-center justify-between">
@@ -581,8 +582,13 @@ export default function Home() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-racing-muted">
                   {item.summary}
                 </p>
-                <p className="mt-4 text-xs text-zinc-500">阅读 {item.readTime}</p>
-              </article>
+                <div className="mt-4 flex items-center justify-between text-xs text-zinc-500">
+                  <span>阅读 {item.readTime}</span>
+                  <span className="font-medium text-racing-muted transition-colors group-hover:text-racing-red">
+                    阅读全文 →
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         )}
