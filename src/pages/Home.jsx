@@ -549,7 +549,7 @@ export default function Home() {
       </section>
 
       {/* ============ 最新新闻 ============ */}
-      <section>
+      <section id="news" className="scroll-mt-24">
         <h2 className="heading-display mb-4 text-2xl text-white">
           最新资讯
         </h2>

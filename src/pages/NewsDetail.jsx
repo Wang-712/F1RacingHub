@@ -43,10 +43,10 @@ export default function NewsDetail() {
   return (
     <div className="mx-auto max-w-3xl">
       <Link
-        to="/"
+        to="/#news"
         className="inline-flex items-center gap-2 text-sm text-racing-muted transition-colors hover:text-white"
       >
-        <span aria-hidden="true">←</span> 返回首页
+        <span aria-hidden="true">←</span> 返回资讯
       </Link>
 
       <article className="card mt-4 overflow-hidden">
@@ -77,10 +77,10 @@ export default function NewsDetail() {
 
       <div className="mt-6 flex justify-center">
         <Link
-          to="/"
+          to="/#news"
           className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-2.5 text-sm font-medium text-racing-muted transition-colors hover:border-white/20 hover:text-white"
         >
-          <span aria-hidden="true">←</span> 返回首页
+          <span aria-hidden="true">←</span> 返回资讯
         </Link>
       </div>
     </div>

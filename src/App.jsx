@@ -15,12 +15,25 @@ import Statistics from './pages/Statistics'
 import NewsDetail from './pages/NewsDetail'
 import AI from './pages/AI'
 
-/** 路由切换时自动回到页面顶部 */
+/** 路由切换时自动回到页面顶部；带 hash 时滚动到对应锚点 */
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1))
+      // 等目标页面完成首次渲染后再定位
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id)
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        } else {
+          window.scrollTo(0, 0)
+        }
+      })
+      return
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 
