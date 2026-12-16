@@ -24,8 +24,8 @@ jobs:
           port: ${{ secrets.SSH_PORT || 22 }}
           # 单条命令超时（docker build 首次较慢，给 20 分钟）
           command_timeout: 20m
-          # 建立 SSH 连接超时
-          timeout: 30s
+          # 建立 SSH 连接超时（跨境链路偶尔较慢，留足重试时间）
+          timeout: 60s
           script: |
             set -e
             cd /opt/f1-racing-hub
