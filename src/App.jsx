@@ -15,25 +15,58 @@ import Statistics from './pages/Statistics'
 import NewsDetail from './pages/NewsDetail'
 import AI from './pages/AI'
 
-/** 路由切换时自动回到页面顶部；带 hash 时滚动到对应锚点 */
+/** 路由切换时自动回到页面顶部；带 hash 或从资讯详情返回时定位到资讯区 */
+const NEWS_RETURN_KEY = 'f1:returnToNews'
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
+
   useEffect(() => {
-    if (hash) {
-      const id = decodeURIComponent(hash.slice(1))
-      // 等目标页面完成首次渲染后再定位
-      requestAnimationFrame(() => {
-        const target = document.getElementById(id)
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        } else {
-          window.scrollTo(0, 0)
-        }
-      })
+    // 进入资讯详情时记录标记，供浏览器返回时定位回资讯区
+    if (pathname.startsWith('/news/')) {
+      sessionStorage.setItem(NEWS_RETURN_KEY, '1')
+      window.scrollTo(0, 0)
       return
     }
-    window.scrollTo(0, 0)
+
+    const wantsNews =
+      pathname === '/' &&
+      (hash === '#news' || sessionStorage.getItem(NEWS_RETURN_KEY) === '1')
+
+    if (!wantsNews) {
+      sessionStorage.removeItem(NEWS_RETURN_KEY)
+      window.scrollTo(0, 0)
+      return
+    }
+
+    const targetId = hash ? decodeURIComponent(hash.slice(1)) : 'news'
+    let cancelled = false
+    const timers = []
+    const scrollToTarget = () => {
+      if (cancelled) return
+      const target = document.getElementById(targetId)
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' })
+      }
+    }
+
+    // 路由可能通过 transition 延迟挂载目标节点，且数据加载会改变布局，多次校正
+    ;[0, 120, 400, 900, 1600].forEach((delay) => {
+      timers.push(setTimeout(scrollToTarget, delay))
+    })
+    // 保留标记一段时间，避免 StrictMode 重复执行 effect 时丢失
+    timers.push(
+      setTimeout(() => {
+        if (!cancelled) sessionStorage.removeItem(NEWS_RETURN_KEY)
+      }, 2000)
+    )
+
+    return () => {
+      cancelled = true
+      timers.forEach(clearTimeout)
+    }
   }, [pathname, hash])
+
   return null
 }
 
